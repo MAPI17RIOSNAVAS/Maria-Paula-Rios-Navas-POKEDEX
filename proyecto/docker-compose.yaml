@@ -1,0 +1,17 @@
+version: '3'
+
+services:
+  db:
+    image: mongo
+    restart: always
+    ports:
+
+    #Puero del proyecto: puerto de salida del contenedor
+      - 27017:27017
+
+    environment:
+      MONGO_INITDB_DATABASE: nest-poki
+
+    #Configurando del volumen para no perder la persistencia de los datos.
+    volumes:
+      - ./mongo:/data/db
